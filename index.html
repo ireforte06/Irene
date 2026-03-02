@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irene Forte — Turismo, Cultura & Lingue</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===========================
+       RESET & BASE
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:     #0a0a0f;
+      --bg-card:     #12121a;
+      --bg-glass:    rgba(255,255,255,0.04);
+      --border:      rgba(255,255,255,0.08);
+      --accent-rose: #e8637a;
+      --accent-gold: #f0c97a;
+      --accent-teal: #5ecdc8;
+      --accent-purple: #9f7aea;
+      --text-primary: #f0eff4;
+      --text-muted:   #8b8a9a;
+      --radius:       16px;
+      --transition:   0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--accent-rose); color: #fff; }
+
+    /* ===========================
+       NOISE OVERLAY
+    =========================== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===========================
+       CURSOR GLOW
+    =========================== */
+    .cursor-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,99,122,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: left 0.8s ease, top 0.8s ease;
+      z-index: 1;
+    }
+
+    /* ===========================
+       NAV
+    =========================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(20px);
+      background: rgba(10,10,15,0.6);
+      border-bottom: 1px solid var(--border);
+      transition: padding var(--transition);
+    }
+
+    nav.scrolled { padding: 14px 40px; }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, var(--accent-rose), var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* ===========================
+       HERO
+    =========================== */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+    }
+
+    /* Gradient orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      animation: float 12s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--accent-rose), transparent);
+      top: -150px; left: -200px;
+      animation-delay: 0s;
+    }
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--accent-teal), transparent);
+      bottom: -100px; right: -150px;
+      animation-delay: -5s;
+    }
+    .orb-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, var(--accent-purple), transparent);
+      top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation-delay: -9s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33%       { transform: translate(30px, -20px) scale(1.05); }
+      66%       { transform: translate(-20px, 15px) scale(0.97); }
+    }
+
+    /* Avatar */
+    .avatar-wrap {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 40px;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent-rose), var(--accent-gold), var(--accent-teal), var(--accent-purple), var(--accent-rose));
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 1;
+      border: 4px solid var(--bg-deep);
+    }
+
+    .avatar-initials {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-rose), var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s var(--transition) 0.3s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.9s var(--transition) 0.5s forwards;
+    }
+
+    .hero-name span {
+      background: linear-gradient(135deg, var(--accent-rose) 0%, var(--accent-gold) 50%, var(--accent-teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-headline {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto 48px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s var(--transition) 0.7s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.9s var(--transition) 0.9s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: none;
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-rose), #c94467);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(232,99,122,0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 12px 40px rgba(232,99,122,0.5); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent-rose);
+      background: rgba(232,99,122,0.06);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s var(--transition) 1.4s forwards;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--accent-rose), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50%  { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===========================
+       SECTION BASE
+    =========================== */
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 120px 24px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-rose);
+      margin-bottom: 16px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--accent-rose);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 500px;
+      margin-bottom: 64px;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===========================
+       ABOUT
+    =========================== */
+    #about .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-rose), var(--accent-gold));
+    }
+
+    .about-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      line-height: 1.5;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+    }
+
+    .about-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .stat:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-rose);
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-rose), var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ===========================
+       SKILLS
+    =========================== */
+    #skills {
+      background: linear-gradient(180deg, transparent 0%, rgba(94,205,200,0.03) 50%, transparent 100%);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: transform var(--transition), border-color 0.4s, box-shadow 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .skill-card:hover .skill-icon { transform: scale(1.1) rotate(-5deg); }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.4s;
+      border-radius: var(--radius);
+    }
+
+    .skill-card:nth-child(1):hover { border-color: var(--accent-rose); }
+    .skill-card:nth-child(1)::after { background: radial-gradient(circle at 50% 0%, rgba(232,99,122,0.08), transparent 70%); }
+
+    .skill-card:nth-child(2):hover { border-color: var(--accent-gold); }
+    .skill-card:nth-child(2)::after { background: radial-gradient(circle at 50% 0%, rgba(240,201,122,0.08), transparent 70%); }
+
+    .skill-card:nth-child(3):hover { border-color: var(--accent-teal); }
+    .skill-card:nth-child(3)::after { background: radial-gradient(circle at 50% 0%, rgba(94,205,200,0.08), transparent 70%); }
+
+    .skill-card:hover::after { opacity: 1; }
+
+    .skill-icon {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .skill-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .skill-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .tag-rose   { background: rgba(232,99,122,0.15); color: var(--accent-rose); }
+    .tag-gold   { background: rgba(240,201,122,0.15); color: var(--accent-gold); }
+    .tag-teal   { background: rgba(94,205,200,0.15);  color: var(--accent-teal); }
+    .tag-purple { background: rgba(159,122,234,0.15); color: var(--accent-purple); }
+
+    /* Language bars */
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .lang-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+
+    .lang-item label span:last-child { color: var(--accent-gold); font-weight: 600; }
+
+    .lang-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .lang-fill {
+      height: 100%;
+      border-radius: 3px;
+      width: 0;
+      transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fill-italiano { background: linear-gradient(90deg, var(--accent-rose), var(--accent-gold)); }
+    .fill-inglese  { background: linear-gradient(90deg, var(--accent-teal), var(--accent-purple)); }
+    .fill-spagnolo { background: linear-gradient(90deg, var(--accent-gold), var(--accent-rose)); }
+
+    /* ===========================
+       INTERESTS
+    =========================== */
+    #interests {
+      background: linear-gradient(180deg, transparent 0%, rgba(159,122,234,0.03) 50%, transparent 100%);
+    }
+
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .interest-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      transition: transform var(--transition), border-color 0.4s, background 0.4s;
+      cursor: default;
+    }
+
+    .interest-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--accent-purple);
+      background: rgba(159,122,234,0.06);
+    }
+
+    .interest-emoji {
+      font-size: 2.8rem;
+      display: block;
+      margin-bottom: 16px;
+      transition: transform 0.4s;
+    }
+
+    .interest-card:hover .interest-emoji {
+      transform: scale(1.2) rotate(8deg);
+    }
+
+    .interest-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .interest-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ===========================
+       VALUES (Divider Strip)
+    =========================== */
+    .marquee-wrap {
+      overflow: hidden;
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-glass);
+      margin: 0 0 120px;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      animation: marquee 20s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-rose);
+      flex-shrink: 0;
+    }
+
+    /* ===========================
+       CONTACT
+    =========================== */
+    #contact .inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #contact .section-label { justify-content: center; }
+    #contact .section-label::before { display: none; }
+    #contact .section-title { text-align: center; }
+
+    .contact-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 56px 48px;
+      margin-top: 48px;
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(232,99,122,0.12), transparent 65%);
+      pointer-events: none;
+    }
+
+    .contact-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-rose), transparent);
+    }
+
+    .contact-email {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, color 0.3s;
+      padding-bottom: 4px;
+    }
+
+    .contact-email:hover {
+      color: var(--accent-rose);
+      border-color: var(--accent-rose);
+    }
+
+    .contact-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 12px;
+      margin-bottom: 36px;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid var(--border);
+      transition: color 0.3s, border-color 0.3s, transform 0.3s;
+    }
+
+    .social-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-rose);
+      transform: translateY(-2px);
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      position: relative;
+      z-index: 2;
+    }
+
+    footer span {
+      background: linear-gradient(135deg, var(--accent-rose), var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 900px) {
+      #about .container {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 16px 20px; }
+      nav.scrolled { padding: 12px 20px; }
+
+      .nav-links {
+        position: fixed;
+        top: 0; right: -100%;
+        width: 75%;
+        height: 100svh;
+        background: rgba(12,12,20,0.97);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        transition: right var(--transition);
+        z-index: 99;
+        border-left: 1px solid var(--border);
+      }
+
+      .nav-links.open { right: 0; }
+      .nav-links a { font-size: 1.1rem; }
+      .nav-toggle { display: flex; z-index: 100; }
+
+      .about-card { padding: 32px 24px; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .stat-value { font-size: 1.6rem; }
+
+      .contact-card { padding: 40px 24px; }
+      .interests-grid { grid-template-columns: repeat(2, 1fr); }
+
+      section { padding: 80px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor glow -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ========================
+       NAV
+  ========================= -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">IF</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about"    onclick="closeNav()">Su di me</a></li>
+      <li><a href="#skills"   onclick="closeNav()">Competenze</a></li>
+      <li><a href="#interests" onclick="closeNav()">Interessi</a></li>
+      <li><a href="#contact"  onclick="closeNav()">Contatti</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========================
+       HERO
+  ========================= -->
+  <section id="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar-inner">
+        <span class="avatar-initials">IF</span>
+      </div>
+    </div>
+
+    <p class="hero-tag">Ciao, sono</p>
+    <h1 class="hero-name"><span>Irene Forte</span></h1>
+    <p class="hero-headline">Studentessa di Turismo Management e Cultura &mdash;<br/>appassionata di lingue, viaggi e nuove scoperte.</p>
+
+    <div class="hero-cta">
+      <a href="#about"   class="btn btn-primary">Scopri di più</a>
+      <a href="#contact" class="btn btn-outline">Contattami</a>
+    </div>
+
+    <div class="scroll-hint">Scorri</div>
+  </section>
+
+  <!-- ========================
+       ABOUT
+  ========================= -->
+  <section id="about">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Su di me</p>
+        <h2 class="section-title">Chi sono</h2>
+        <p class="section-sub">Una persona curiosa, creativa e sempre pronta a imparare.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+
+        <div class="about-card reveal reveal-delay-1">
+          <p class="about-quote">"La curiosità è il motore di ogni scoperta."</p>
+          <p class="about-text">
+            Sono Irene, studentessa appassionata di lingue e di viaggi.
+            Mi entusiasma conoscere cose nuove, fare passeggiate nella natura e immergermi in culture diverse.
+            Sono una persona creativa, motivata e con una grande voglia di crescere ogni giorno.<br/><br/>
+            Credo che ogni viaggio — geografico o intellettuale — sia un'opportunità per diventare una versione migliore di sé stessi.
+            Il mio percorso di studi in Turismo Management e Cultura mi permette di unire la mia passione per i viaggi con quella per le lingue straniere.
+          </p>
+        </div>
+
+        <div>
+          <div class="about-stats reveal reveal-delay-2">
+            <div class="stat">
+              <div class="stat-value">2</div>
+              <div class="stat-label">Lingue<br/>straniere</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">∞</div>
+              <div class="stat-label">Voglia di<br/>esplorare</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">3</div>
+              <div class="stat-label">Competenze<br/>chiave</div>
+            </div>
+          </div>
+
+          <div class="about-card reveal reveal-delay-3" style="margin-top:24px;">
+            <p class="section-label" style="margin-bottom:24px;">Lingue</p>
+            <div class="lang-list" id="langList">
+              <div class="lang-item">
+                <label><span>Italiano</span><span>Madrelingua</span></label>
+                <div class="lang-bar"><div class="lang-fill fill-italiano" data-width="100"></div></div>
+              </div>
+              <div class="lang-item">
+                <label><span>Inglese</span><span>Intermedio–Avanzato (B2)</span></label>
+                <div class="lang-bar"><div class="lang-fill fill-inglese" data-width="75"></div></div>
+              </div>
+              <div class="lang-item">
+                <label><span>Spagnolo</span><span>Intermedio (B1)</span></label>
+                <div class="lang-bar"><div class="lang-fill fill-spagnolo" data-width="60"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee divider -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ========================
+       SKILLS
+  ========================= -->
+  <section id="skills">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Competenze</p>
+        <h2 class="section-title">Cosa so fare</h2>
+        <p class="section-sub">Competenze sviluppate tra studio, esperienze e passioni personali.</p>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="skill-card reveal reveal-delay-1">
+          <span class="skill-icon">🌐</span>
+          <h3 class="skill-title">Competenze Linguistiche</h3>
+          <p class="skill-desc">
+            Comunicazione fluente in italiano come madrelingua, con solide basi in inglese e spagnolo.
+            Capacità di adattare il registro comunicativo a contesti formali e informali.
+          </p>
+          <div class="skill-tags">
+            <span class="tag tag-rose">Italiano</span>
+            <span class="tag tag-teal">Inglese B2</span>
+            <span class="tag tag-gold">Spagnolo B1</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-2">
+          <span class="skill-icon">📋</span>
+          <h3 class="skill-title">Competenza Organizzativa</h3>
+          <p class="skill-desc">
+            Capacità di pianificare attività, gestire priorità e lavorare in modo efficiente sia autonomamente
+            che in team, mantenendo la flessibilità necessaria ad adattarsi ai cambiamenti.
+          </p>
+          <div class="skill-tags">
+            <span class="tag tag-gold">Pianificazione</span>
+            <span class="tag tag-purple">Gestione tempo</span>
+            <span class="tag tag-rose">Teamwork</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-3">
+          <span class="skill-icon">💡</span>
+          <h3 class="skill-title">Problem Solving</h3>
+          <p class="skill-desc">
+            Approccio analitico e creativo alle sfide, con attitudine a trovare soluzioni efficaci anche
+            in situazioni nuove. La curiosità è il mio principale strumento di problem solving.
+          </p>
+          <div class="skill-tags">
+            <span class="tag tag-teal">Creatività</span>
+            <span class="tag tag-rose">Analisi</span>
+            <span class="tag tag-gold">Adattabilità</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       INTERESTS
+  ========================= -->
+  <section id="interests">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Interessi</p>
+        <h2 class="section-title">Le mie passioni</h2>
+        <p class="section-sub">Quello che mi accende e mi ispira ogni giorno.</p>
+      </div>
+
+      <div class="interests-grid">
+        <div class="interest-card reveal reveal-delay-1">
+          <span class="interest-emoji">✈️</span>
+          <div class="interest-name">Viaggi</div>
+          <div class="interest-desc">Esplorare culture, paesaggi e persone nuove</div>
+        </div>
+        <div class="interest-card reveal reveal-delay-2">
+          <span class="interest-emoji">🎵</span>
+          <div class="interest-name">Musica</div>
+          <div class="interest-desc">Ascoltare e lasciarsi trasportare dalle emozioni</div>
+        </div>
+        <div class="interest-card reveal reveal-delay-3">
+          <span class="interest-emoji">📚</span>
+          <div class="interest-name">Lettura</div>
+          <div class="interest-desc">Libri che allargano la mente e la prospettiva</div>
+        </div>
+        <div class="interest-card reveal reveal-delay-4">
+          <span class="interest-emoji">🌿</span>
+          <div class="interest-name">Natura</div>
+          <div class="interest-desc">Passeggiate e momenti di quiete all'aria aperta</div>
+        </div>
+        <div class="interest-card reveal">
+          <span class="interest-emoji">🌍</span>
+          <div class="interest-name">Culture</div>
+          <div class="interest-desc">Curiosità per le tradizioni e stili di vita del mondo</div>
+        </div>
+        <div class="interest-card reveal reveal-delay-1">
+          <span class="interest-emoji">🗣️</span>
+          <div class="interest-name">Lingue</div>
+          <div class="interest-desc">Imparare nuovi idiomi come porte sul mondo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       CONTACT
+  ========================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="inner">
+        <div class="reveal">
+          <p class="section-label">Contatti</p>
+          <h2 class="section-title">Parliamoci</h2>
+          <p class="section-sub" style="margin:0 auto;text-align:center;">
+            Sono sempre aperta a nuove conversazioni, collaborazioni e opportunità di crescita.
+          </p>
+        </div>
+
+        <div class="contact-card reveal reveal-delay-1">
+          <a href="mailto:ire.forte06@gmail.com" class="contact-email">ire.forte06@gmail.com</a>
+          <p class="contact-sub">Rispondono generalmente entro 24 ore</p>
+
+          <div class="social-links">
+            <a href="mailto:ire.forte06@gmail.com" class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Email
+            </a>
+            <a href="mailto:ire.forte06@gmail.com" class="social-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       FOOTER
+  ========================= -->
+  <footer>
+    <p>Realizzato con <span>♥</span> da Irene Forte &mdash; &copy; 2026</p>
+  </footer>
+
+  <!-- ========================
+       SCRIPTS
+  ========================= -->
+  <script>
+    /* ---------- Cursor glow ---------- */
+    const glow = document.getElementById('cursorGlow');
+    document.addEventListener('mousemove', e => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top  = e.clientY + 'px';
+    });
+
+    /* ---------- Nav scroll ---------- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    /* ---------- Mobile nav ---------- */
+    const navLinks = document.getElementById('navLinks');
+    function toggleNav() {
+      navLinks.classList.toggle('open');
+    }
+    function closeNav() {
+      navLinks.classList.remove('open');
+    }
+
+    /* ---------- Reveal on scroll ---------- */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    /* ---------- Language bars ---------- */
+    const langObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.lang-fill').forEach(fill => {
+            fill.style.width = fill.dataset.width + '%';
+          });
+          langObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    const langList = document.getElementById('langList');
+    if (langList) langObserver.observe(langList);
+
+    /* ---------- Marquee ---------- */
+    const items = [
+      'Curiosità', 'Creatività', 'Motivazione', 'Lingue',
+      'Viaggi', 'Cultura', 'Problem Solving', 'Crescita',
+      'Natura', 'Collaborazione', 'Passione', 'Scoperta'
+    ];
+    const track = document.getElementById('marqueeTrack');
+    // Duplicate for seamless loop
+    const doubled = [...items, ...items];
+    doubled.forEach(txt => {
+      const span = document.createElement('span');
+      span.className = 'marquee-item';
+      span.innerHTML = `<span class="marquee-dot"></span>${txt}`;
+      track.appendChild(span);
+    });
+
+    /* ---------- Smooth active nav link ---------- */
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    const activeSectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navAnchors.forEach(a => {
+            a.style.color = a.getAttribute('href') === '#' + e.target.id
+              ? 'var(--text-primary)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+    sections.forEach(s => activeSectionObserver.observe(s));
+  </script>
+</body>
+</html>
